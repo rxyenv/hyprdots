@@ -2,15 +2,24 @@
 
 Arch/CachyOS desktop configs for Hyprland, Noctalia, Kitty, Zsh and LazyVim.
 
+## Repository layout
+
+- `install` installs dependencies and deploys the desktop configuration.
+- `packages/` contains the Pacman and AUR package lists.
+- `scripts/` contains the standalone config deployment script.
+- Top-level app directories contain their respective configs.
+- `Wallpapers/` and `pfp/` contain Git LFS images.
+- `tests/` contains the regression suite.
+
 ## Install
 
-Run `./install.sh` as your regular user from a checkout. It installs dependencies,
+Run `./install` as your regular user from a checkout. It installs dependencies,
 hydrates Git LFS wallpapers, deploys configs with backups, and configures Zsh.
 Sudo authentication and interactive Git identity prompts are required.
 Keep your existing display manager; select the UWSM-managed Hyprland session.
 The installer also enables libvirt and adds virtualization groups.
 
-Run `./modules/stow.sh` to deploy configs into `${XDG_CONFIG_HOME:-~/.config}`. Existing conflicts are backed up
+Run `./scripts/stow` to deploy configs into `${XDG_CONFIG_HOME:-~/.config}`. Existing conflicts are backed up
 under `~/.local/state/zen0x-stow-backups`. Failed deployment restores moved paths.
 Each backup contains `manifest.nul` with alternating original and backup paths.
 Noctalia-generated theme files are preserved; defaults are copied only if absent.
@@ -25,7 +34,7 @@ sudo pacman -S --needed git-lfs hypridle hyprlock brightnessctl bluetui impala e
 # Run from this repository:
 git lfs install --local
 git lfs pull
-./modules/stow.sh
+./scripts/stow
 ```
 
 Install Brave with `yay -S brave-bin` if no Brave variant is already installed.

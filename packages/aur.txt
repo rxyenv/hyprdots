@@ -1,0 +1,8 @@
+adw-gtk-theme
+discord
+epic-games-launcher-bin
+maplemono-nf
+protonup-qt
+sidra-bin
+unityhub
+visual-studio-code-bin

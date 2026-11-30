@@ -73,7 +73,7 @@ DOTFILES_DIR="$(realpath "$DOTFILES_DIR")"
 HOME_TARGET="$(realpath -ms "$HOME_TARGET")"
 CONFIG_ROOT_TARGET="$(realpath -ms "$CONFIG_ROOT_TARGET")"
 deploy_package zsh "$HOME_TARGET"
-for pkg in fastfetch hypr kitty nvim wireplumber xdg-desktop-portal uwsm; do
+for pkg in fastfetch hypr kitty nvim noctalia wireplumber xdg-desktop-portal uwsm; do
     deploy_package "$pkg" "$CONFIG_ROOT_TARGET/$pkg"
 done
 committed=true

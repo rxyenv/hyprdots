@@ -116,11 +116,6 @@ hl.window_rule({
   size = { 400, 900 },
 })
 
--- Media
-float_centered("float-spotify",
-  { class = "^(Spotify)$", fullscreen = false },
-  0.75, 0.75)
-
 hl.window_rule({
   name = "move-hyprland-run",
   match = { class = "hyprland-run" },
@@ -182,7 +177,6 @@ local workspace_assignments = {
   { ws = "1", match = { class = "^(brave-origin|Brave-origin|brave-browser|Brave-browser|brave|Brave|zen)$" } },
   { ws = "2", match = { class = "^(foot|footclient|org\\.zen0x\\.tmux|Alacritty|WezTerm|kitty)$" } },
   { ws = "3", match = { class = "^com.microsoft.VSCode" } },
-  { ws = "6", match = { class = "^(Spotify)$" } },
   { ws = "5", match = { class = "^(steam|Steam|heroic|Heroic)$" } },
   { ws = "6", match = { title = "^(.*\\.exe|.*game|.*Game)$" } },
 }

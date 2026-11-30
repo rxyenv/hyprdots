@@ -31,7 +31,7 @@ class DeploymentTests(unittest.TestCase):
                     'STOW_TIMESTAMP': 'same'}
 
     def run_deploy(self):
-        return subprocess.run(['bash', str(ROOT / 'modules/stow.sh')],
+        return subprocess.run(['bash', str(ROOT / 'scripts/stow')],
                               env=self.env, capture_output=True, text=True)
 
     def test_foreign_symlink_and_idempotence(self):

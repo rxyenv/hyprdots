@@ -4,21 +4,21 @@
     "type": "auto",
     "source": "~/.config/fastfetch/logo.txt",
     "color": {
-      "1": "#cb63f7",
-      "2": "#fab363"
+      "1": "#a7c063",
+      "2": "#d3c663"
     }
   },
   "display": {
     "separator": " ",
     "color": {
-      "keys": "#cba6f7",
-      "title": "#fab387"
+      "keys": "#a7c080",
+      "title": "#d3c6aa"
     },
     "percent": {
       "color": {
-        "green": "#94e2d5",
-        "yellow": "#bb8af4",
-        "red": "#f38ba8"
+        "green": "#9da9a0",
+        "yellow": "#c8e996",
+        "red": "#e67e80"
       }
     }
   },
