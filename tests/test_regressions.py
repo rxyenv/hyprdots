@@ -27,7 +27,6 @@ class DeploymentTests(unittest.TestCase):
         self.env = {**os.environ, 'DOTFILES_DIR': str(self.repo),
                     'HOME_TARGET': str(self.base / 'home'),
                     'CONFIG_ROOT_TARGET': str(self.config),
-                    'BIN_ROOT_TARGET': str(self.base / 'local'),
                     'STOW_BACKUP_ROOT': str(self.base / 'backups'),
                     'STOW_TIMESTAMP': 'same'}
 
@@ -138,33 +137,6 @@ class LocaleTests(unittest.TestCase):
                                 env=env, capture_output=True, text=True)
         self.assertEqual(result.stdout.strip(), 'C.UTF-8 C.UTF-8 C.UTF-8')
 
-
-class ScreenshotTests(unittest.TestCase):
-    def test_all_modes_without_wayland(self):
-        with tempfile.TemporaryDirectory() as directory:
-            base = Path(directory)
-            for cmd in ('hyprshot', 'grim', 'satty', 'wl-copy', 'slurp'):
-                script = base / cmd
-                script.write_text('#!/bin/sh\nprintf "%s\\n" "$0 $*" >> "$CALL_LOG"\n'
-                                  + ('printf png; exit 1\n' if cmd == 'hyprshot' else '')
-                                  + ('printf "0,0 100x100"\n' if cmd == 'slurp' else '')
-                                  + ('for output do :; done; printf png > "$output"\n' if cmd == 'grim' else ''))
-                script.chmod(0o755)
-            env = {**os.environ, 'PATH': str(base) + ':' + os.environ['PATH'],
-                   'CALL_LOG': str(base / 'calls'), 'XDG_PICTURES_DIR': str(base)}
-            for mode in ('region', 'smart', 'window', 'fullscreen'):
-                result = subprocess.run(['bash', str(ROOT / 'bin/bin/zen0x-capture-screenshot'), mode],
-                                        env=env, capture_output=True, text=True)
-                self.assertEqual(result.returncode, 0, result.stderr)
-            calls = (base / 'calls').read_text()
-            self.assertIn('-m window --raw', calls)
-            self.assertNotIn('-m region --raw', calls)
-            self.assertEqual(calls.count('/slurp '), 2)
-            self.assertEqual(calls.count('/satty '), 4)
-            self.assertEqual(calls.count('/wl-copy --type image/png'), 4)
-            saved = list((base / 'Screenshots').glob('*.png'))
-            self.assertEqual(len(saved), 4)
-            self.assertTrue(all(image.read_bytes() == b'png' for image in saved))
 
 
 if __name__ == '__main__':

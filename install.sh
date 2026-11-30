@@ -37,7 +37,7 @@ PACMAN_PACKAGES=(
     btop zsh fzf zoxide starship eza fastfetch
 
     # Wayland / WM
-    hyprland uwsm hypridle hyprlock brightnessctl
+    hyprland uwsm hypridle
     ly
 
     # AMD graphics / gaming (requires multilib)
@@ -48,7 +48,7 @@ PACMAN_PACKAGES=(
     udiskie openrgb
 
     # File manager
-    nautilus
+    thunar
 
     # Clipboard
     wl-clipboard cliphist
@@ -82,13 +82,13 @@ PACMAN_PACKAGES=(
 
 AUR_PACKAGES=(
     # Browser / chat / editor
-    brave-origin-bin vesktop visual-studio-code-bin
+    discord visual-studio-code-bin
 
     # Gaming
     protonup-qt epic-games-launcher-bin
 
     # GTK appearance / fonts
-    abyssal-gtk-theme yaru-icon-theme sunset-cursors-git maplemono-nf
+    adw-gtk-theme maplemono-nf unityhub sidra-bin
 )
 
 step "Bootstrap prerequisites"

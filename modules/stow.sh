@@ -4,7 +4,6 @@ set -euo pipefail
 DOTFILES_DIR="${DOTFILES_DIR:-$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)}"
 HOME_TARGET="${HOME_TARGET:-$HOME}"
 CONFIG_ROOT_TARGET="${CONFIG_ROOT_TARGET:-${XDG_CONFIG_HOME:-$HOME/.config}}"
-BIN_ROOT_TARGET="${BIN_ROOT_TARGET:-$HOME/.local}"
 STOW_BACKUP_ROOT="${STOW_BACKUP_ROOT:-$HOME/.local/state/zen0x-stow-backups}"
 mkdir -p "$STOW_BACKUP_ROOT"
 STOW_BACKUP_DIR="$(mktemp -d "$STOW_BACKUP_ROOT/${STOW_TIMESTAMP:-$(date +%Y%m%d-%H%M%S)}.XXXXXX")"
@@ -52,7 +51,10 @@ deploy_package() {
         dest="$target/$rel"
         ensure_dir "$(dirname "$dest")"
         case "$package/$rel" in
-            hypr/noctalia.lua|kitty/themes/noctalia.conf)
+            hypr/noctalia.lua|kitty/themes/noctalia.conf|nvim/lua/matugen.lua)
+                if [[ "$package/$rel" == nvim/lua/matugen.lua && -L "$dest" && "$(readlink "$dest")" == "$source" ]]; then
+                    backup "$dest"
+                fi
                 if [[ -e "$dest" ]]; then continue; fi
                 if [[ -L "$dest" ]]; then backup "$dest"; fi
                 cp -- "$source" "$dest"
@@ -70,9 +72,7 @@ deploy_package() {
 DOTFILES_DIR="$(realpath "$DOTFILES_DIR")"
 HOME_TARGET="$(realpath -ms "$HOME_TARGET")"
 CONFIG_ROOT_TARGET="$(realpath -ms "$CONFIG_ROOT_TARGET")"
-BIN_ROOT_TARGET="$(realpath -ms "$BIN_ROOT_TARGET")"
 deploy_package zsh "$HOME_TARGET"
-deploy_package bin "$BIN_ROOT_TARGET"
 for pkg in fastfetch hypr kitty nvim wireplumber xdg-desktop-portal uwsm; do
     deploy_package "$pkg" "$CONFIG_ROOT_TARGET/$pkg"
 done

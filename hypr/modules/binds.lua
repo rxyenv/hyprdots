@@ -13,7 +13,6 @@ hl.bind(
   mainMod .. " + Escape",
   hl.dsp.exec_cmd("noctalia msg panel-toggle session")
 )
-hl.bind(mainMod .. " + E", hl.dsp.exec_cmd("zen0x-launch-or-focus nautilus 'uwsm-app -- nautilus'"))
 hl.bind(mainMod .. " + B", hl.dsp.exec_cmd(programs.browser))
 hl.bind(mainMod .. " + SHIFT + F", hl.dsp.window.fullscreen())
 hl.bind(mainMod .. " + Space", hl.dsp.exec_cmd("noctalia msg panel-toggle launcher"))
@@ -23,12 +22,6 @@ hl.bind(mainMod .. " + S", hl.dsp.exec_cmd("noctalia msg panel-toggle control-ce
 hl.bind(mainMod .. " + comma", hl.dsp.exec_cmd("noctalia msg settings-toggle"))
 hl.bind("ALT + Tab", hl.dsp.exec_cmd("noctalia msg window-switcher hold"))
 hl.bind(mainMod .. " + CTRL + N", hl.dsp.exec_cmd("noctalia msg panel-toggle control-center notifications"))
-
-hl.bind(mainMod .. " + SHIFT + C", hl.dsp.exec_cmd("zen0x-launch-or-focus Code 'uwsm-app -- code'"))
-hl.bind(mainMod .. " + SHIFT + D", hl.dsp.exec_cmd("zen0x-launch-or-focus vesktop 'uwsm-app -- vesktop'"))
-hl.bind(mainMod .. " + SHIFT + A", hl.dsp.exec_cmd("zen0x-launch-audio"))
-hl.bind(mainMod .. " + SHIFT + B", hl.dsp.exec_cmd("zen0x-launch-bluetooth"))
-hl.bind(mainMod .. " + CTRL + W", hl.dsp.exec_cmd("zen0x-launch-wifi"))
 
 hl.bind(mainMod .. " + H", hl.dsp.focus({ direction = "l" }))
 hl.bind(mainMod .. " + L", hl.dsp.focus({ direction = "r" }))
@@ -69,11 +62,6 @@ for _, s in ipairs(scratchpads) do
   )
 end
 
-hl.bind(mainMod .. " + SHIFT + S", hl.dsp.exec_cmd("zen0x-capture-screenshot region"))
-hl.bind(mainMod .. " + CTRL + S", hl.dsp.exec_cmd("zen0x-capture-screenshot window"))
-hl.bind("CTRL + Print", hl.dsp.exec_cmd("zen0x-capture-screenshot fullscreen"))
-hl.bind(mainMod .. " + ALT + R", hl.dsp.exec_cmd("zen0x-capture-screenrecording region"))
-hl.bind(mainMod .. " + CTRL + R", hl.dsp.exec_cmd("zen0x-capture-screenrecording fullscreen"))
 hl.bind(mainMod .. " + CTRL + Escape", hl.dsp.exec_cmd("systemctl suspend"))
 hl.bind(mainMod .. " + ALT + A", hl.dsp.exec_cmd("easyeffects"))
 
@@ -98,7 +86,6 @@ hl.bind(mainMod .. " + Tab", function()
   end
 end)
 
-hl.bind("Print", hl.dsp.exec_cmd("zen0x-capture-screenshot smart"))
 hl.bind(mainMod .. " + mouse_down", hl.dsp.focus({ workspace = "e+1" }))
 hl.bind(mainMod .. " + mouse_up", hl.dsp.focus({ workspace = "e-1" }))
 

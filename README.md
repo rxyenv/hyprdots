@@ -10,8 +10,7 @@ Sudo authentication and interactive Git identity prompts are required.
 Keep your existing display manager; select the UWSM-managed Hyprland session.
 The installer also enables libvirt and adds virtualization groups.
 
-To deploy configs alone, run `./modules/stow.sh`. Helpers go into `~/.local/bin`;
-configs into `${XDG_CONFIG_HOME:-~/.config}`. Existing conflicts are backed up
+Run `./modules/stow.sh` to deploy configs into `${XDG_CONFIG_HOME:-~/.config}`. Existing conflicts are backed up
 under `~/.local/state/zen0x-stow-backups`. Failed deployment restores moved paths.
 Each backup contains `manifest.nul` with alternating original and backup paths.
 Noctalia-generated theme files are preserved; defaults are copied only if absent.
@@ -30,9 +29,7 @@ git lfs pull
 ```
 
 Install Brave with `yay -S brave-bin` if no Brave variant is already installed.
-Code and Vesktop shortcuts are optional and require those apps separately.
-Wi-Fi helper uses active NetworkManager with nmtui, otherwise iwd with impala;
-do not enable competing Wi-Fi managers. Bluetooth needs an active bluetooth service.
+Avoid enabling competing Wi-Fi managers. Bluetooth needs an active bluetooth service.
 
 ## Hardware customization
 
@@ -49,8 +46,6 @@ Zsh validates inherited locale settings against installed locales. Invalid
 `en_IN.utf8` overrides fall back to `C.UTF-8`; valid overrides remain intact.
 For an already-open terminal, run `source ~/.zshenv` to clear locale warnings.
 
-Screen recording shortcuts toggle recording; a second press stops and finalizes it.
-Screenshots support region, window, fullscreen and smart (region) modes.
 `optimizer.sh` changes runtime tunables only, reports failed writes, and does not
 restore previous values. Balanced is a predefined profile, not an undo operation.
 

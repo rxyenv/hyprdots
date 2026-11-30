@@ -183,7 +183,7 @@ alias gd='git diff'
 alias gco='git checkout'
 alias gb='git branch'
 alias gl='git log --oneline --graph --decorate --all'
-
+alias cd='z'
 
 
 # Extract archives

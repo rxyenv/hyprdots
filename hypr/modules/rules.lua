@@ -181,7 +181,7 @@ local workspace_assignments = {
   { ws = "4", match = { class = "^(discord|Discord|vesktop|Vesktop)$" } },
   { ws = "1", match = { class = "^(brave-origin|Brave-origin|brave-browser|Brave-browser|brave|Brave|zen)$" } },
   { ws = "2", match = { class = "^(foot|footclient|org\\.zen0x\\.tmux|Alacritty|WezTerm|kitty)$" } },
-  { ws = "3", match = { class = "^code$" } },
+  { ws = "3", match = { class = "^com.microsoft.VSCode" } },
   { ws = "6", match = { class = "^(Spotify)$" } },
   { ws = "5", match = { class = "^(steam|Steam|heroic|Heroic)$" } },
   { ws = "6", match = { title = "^(.*\\.exe|.*game|.*Game)$" } },
