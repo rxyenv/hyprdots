@@ -33,6 +33,8 @@ hl.config({
     },
   },
   render = {
+    -- Keep fullscreen apps from switching the display to HDR automatically.
+    cm_auto_hdr = 0,
     -- Avoid monitor profile switches and brief blackouts on fullscreen video.
     send_content_type = false,
   },

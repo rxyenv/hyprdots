@@ -30,7 +30,7 @@ Restart the session after installation to pick up UWSM environment and idle lock
 Run this in a terminal where you can authenticate sudo:
 
 ```sh
-sudo pacman -S --needed git-lfs hypridle hyprlock brightnessctl bluetui impala easyeffects bat neovim tmux yazi udiskie openrgb gnome-keyring iwd xdg-user-dirs nodejs npm ripgrep fd unzip
+sudo pacman -S --needed git-lfs hypridle hyprlock brightnessctl bluetui impala easyeffects bat neovim tmux yazi udiskie openrgb gnome-keyring iwd xdg-user-dirs nodejs npm dotnet-sdk mono ripgrep fd unzip
 # Run from this repository:
 git lfs install --local
 git lfs pull

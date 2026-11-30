@@ -10,6 +10,7 @@ cmake
 cpio
 dnsmasq
 dosfstools
+dotnet-sdk
 edk2-ovmf
 eza
 fastfetch
@@ -37,6 +38,7 @@ libvirt
 ly
 mesa
 micro
+mono
 neovim
 networkmanager
 noctalia
